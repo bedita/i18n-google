@@ -54,10 +54,7 @@ class TranslatorTest extends TestCase
             {
                 $this->googleClient = new class extends TranslateClient
                 {
-                    /**
-                     * @inheritDoc
-                     */
-                    public function translate($text, array $options = []): ?array
+                    public function translate($text, array $options = []): array
                     {
                         return [
                             'text' => 'translation of ' . json_encode($text) . ' from ' . $options['source'] . ' to ' . $options['target'],
